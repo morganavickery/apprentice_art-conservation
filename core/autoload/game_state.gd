@@ -34,6 +34,22 @@ func reset() -> void:
 	decision_log.clear()
 
 
+## Everything SaveSystem needs to restore this state, as plain JSON-safe data.
+func to_dict() -> Dictionary:
+	return {
+		"current_case_id": String(current_case_id),
+		"decision_log": decision_log.duplicate(true),
+	}
+
+
+## Restores state from to_dict() output. Does not emit event_recorded, so
+## loading a save doesn't write old events into this session's log.
+func from_dict(data: Dictionary) -> void:
+	reset()
+	current_case_id = StringName(data.get("current_case_id", ""))
+	decision_log.assign(data.get("decision_log", []))
+
+
 func _record(event: StringName, data: Dictionary = {}) -> void:
 	var entry := {
 		"time": Time.get_unix_time_from_system(),
