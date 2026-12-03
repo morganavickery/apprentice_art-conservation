@@ -84,6 +84,8 @@ Goal: prove the chain *Material Maker → PNG → Godot* works before making eve
 
 **Loss shape spec**
 
+*Status (Dec 3, 2026):* a friend is drawing the final loss shape set to this spec. Morgan's shapes stay in as temporary placeholders until then. When the new set arrives, replace the placeholders, update their `ASSET_LOG.csv` rows (the friend as creator, plus their license), and update `shape_textures` in the sandbox.
+
 Godot's `ShapeMask` (`core/items/shape_mask.gd`) places these shapes on a painting by region preset, seed, and severity, scaling, flipping, and rotating them, so one set serves every painting. References and what they show: `conditions_reference.md`, Paint loss, Reference notes.
 
 | Kind | Count | Used by | What it looks like |
