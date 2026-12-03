@@ -26,7 +26,7 @@ Demo scope (from README): one object, three to four conditions, one mentor arc s
 - [x] Add export presets to the repo; decide whether `export_presets.cfg` is committed (committed: it holds no secrets, and CI will need it)
 - [x] `EventBus`: define the first signals (case started/ended, tool used, condition identified, help requested, dialogue choice made)
 - [x] `GameState`: hold current case and a decision log; listen to `EventBus`
-- [ ] `Telemetry`: write `EventBus` events to a local log file in `user://`
+- [x] `Telemetry`: write `EventBus` events to a local log file in `user://` (Dec 3, 2026: one JSON Lines file per session in `user://logs/`; persists across reloads in Chrome, Firefox, and WebKit. `Telemetry.export_log()` has no UI yet and its web download is untested)
 - [ ] `SaveSystem`: save and load `GameState` and `Settings` to `user://`; verify persistence in the browser
 - [ ] **Milestone 1: web smoke test**
 

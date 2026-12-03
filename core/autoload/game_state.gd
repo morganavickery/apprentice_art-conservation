@@ -6,6 +6,10 @@ extends Node
 ## nothing else should keep a parallel copy of this state.
 
 
+## Emitted after each entry is added to [member decision_log]. Telemetry
+## writes these, so the log file and the saved state always match.
+signal event_recorded(entry: Dictionary)
+
 ## The case in progress, or empty between cases.
 var current_case_id: StringName = &""
 
@@ -31,12 +35,14 @@ func reset() -> void:
 
 
 func _record(event: StringName, data: Dictionary = {}) -> void:
-	decision_log.append({
+	var entry := {
 		"time": Time.get_unix_time_from_system(),
 		"case_id": current_case_id,
 		"event": event,
 		"data": data,
-	})
+	}
+	decision_log.append(entry)
+	event_recorded.emit(entry)
 
 
 func _on_case_started(case_id: StringName) -> void:
