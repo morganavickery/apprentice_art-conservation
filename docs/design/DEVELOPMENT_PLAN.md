@@ -20,10 +20,10 @@ Demo scope (from README): one object, three to four conditions, one mentor arc s
 ## Phase 0: Foundations
 
 - [ ] Remove or replace placeholder main scene (`node.tscn`)
-- [ ] Export a Web Single-Threaded build and run it locally in Chrome, Firefox, and Safari
+- [x] Export a Web Single-Threaded build and run it locally in Chrome, Firefox, and Safari (Nov 6, 2026: condition sandbox, with grime and varnish film shaders and paint loss, renders the same in all three; Safari tested via Playwright's WebKit, so a check in real Safari is still worthwhile)
 - [ ] Confirm a Dialogic timeline plays in the web build
 - [ ] Try the web build on a Chromebook (or low-spec laptop) to set a performance baseline
-- [ ] Add export presets to the repo; decide whether `export_presets.cfg` is committed
+- [x] Add export presets to the repo; decide whether `export_presets.cfg` is committed (committed: it holds no secrets, and CI will need it)
 - [ ] `EventBus`: define the first signals (case started/ended, tool used, condition identified, help requested, dialogue choice made)
 - [ ] `GameState`: hold current case and a decision log; listen to `EventBus`
 - [ ] `Telemetry`: write `EventBus` events to a local log file in `user://`

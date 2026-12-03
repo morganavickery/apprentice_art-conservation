@@ -10,3 +10,6 @@
 
 # Krita working files (.kra); only exported PNGs are committed
 /krita/
+
+# Local export output
+/build/
