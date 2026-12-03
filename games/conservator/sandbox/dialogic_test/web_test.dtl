@@ -1,0 +1,8 @@
+mentor: Good morning. Before we touch anything, what comes first?
+- Examine the painting
+	mentor: Right. Look before you act.
+	[signal arg="chose_examine"]
+- Start cleaning
+	mentor: Not yet. We always examine first.
+	[signal arg="chose_clean"]
+mentor: That's the end of the test.

@@ -21,7 +21,7 @@ Demo scope (from README): one object, three to four conditions, one mentor arc s
 
 - [ ] Remove or replace placeholder main scene (`node.tscn`)
 - [x] Export a Web Single-Threaded build and run it locally in Chrome, Firefox, and Safari (Nov 6, 2026: condition sandbox, with grime and varnish film shaders and paint loss, renders the same in all three; Safari tested via Playwright's WebKit, so a check in real Safari is still worthwhile)
-- [ ] Confirm a Dialogic timeline plays in the web build
+- [x] Confirm a Dialogic timeline plays in the web build (Dec 3, 2026: test timeline with a choice and a signal, using Dialogic's default style, plays through in Chrome, Firefox, and WebKit; test scene kept in `games/conservator/sandbox/dialogic_test/` as a check for future Dialogic upgrades)
 - [ ] Try the web build on a Chromebook (or low-spec laptop) to set a performance baseline
 - [x] Add export presets to the repo; decide whether `export_presets.cfg` is committed (committed: it holds no secrets, and CI will need it)
 - [ ] `EventBus`: define the first signals (case started/ended, tool used, condition identified, help requested, dialogue choice made)

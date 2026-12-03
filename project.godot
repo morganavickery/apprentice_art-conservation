@@ -26,8 +26,12 @@ Telemetry="*res://core/autoload/telemetry.gd"
 
 [dialogic]
 
-directories/dch_directory={}
-directories/dtl_directory={}
+directories/dch_directory={
+"mentor": "res://games/conservator/sandbox/dialogic_test/mentor.dch"
+}
+directories/dtl_directory={
+"web_test": "res://games/conservator/sandbox/dialogic_test/web_test.dtl"
+}
 layout/style_directory={}
 
 [display]
