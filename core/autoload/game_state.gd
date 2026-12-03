@@ -4,3 +4,63 @@ extends Node
 ##
 ## Updated in response to EventBus signals. SaveSystem serializes it;
 ## nothing else should keep a parallel copy of this state.
+
+
+## The case in progress, or empty between cases.
+var current_case_id: StringName = &""
+
+## Every EventBus event, oldest first. Each entry is a Dictionary:
+## [code]{ "time": unix seconds, "case_id": ..., "event": ..., "data": {...} }[/code]
+## Plain Dictionaries so SaveSystem and Telemetry can write them as-is.
+var decision_log: Array[Dictionary] = []
+
+
+func _ready() -> void:
+	EventBus.case_started.connect(_on_case_started)
+	EventBus.case_ended.connect(_on_case_ended)
+	EventBus.tool_used.connect(_on_tool_used)
+	EventBus.condition_identified.connect(_on_condition_identified)
+	EventBus.help_requested.connect(_on_help_requested)
+	EventBus.dialogue_choice_made.connect(_on_dialogue_choice_made)
+
+
+## Clears all progress, for a new game or before loading a save.
+func reset() -> void:
+	current_case_id = &""
+	decision_log.clear()
+
+
+func _record(event: StringName, data: Dictionary = {}) -> void:
+	decision_log.append({
+		"time": Time.get_unix_time_from_system(),
+		"case_id": current_case_id,
+		"event": event,
+		"data": data,
+	})
+
+
+func _on_case_started(case_id: StringName) -> void:
+	current_case_id = case_id
+	_record(&"case_started")
+
+
+func _on_case_ended(case_id: StringName, outcome: StringName) -> void:
+	_record(&"case_ended", {"outcome": outcome})
+	if case_id == current_case_id:
+		current_case_id = &""
+
+
+func _on_tool_used(tool_id: StringName, target_id: StringName) -> void:
+	_record(&"tool_used", {"tool_id": tool_id, "target_id": target_id})
+
+
+func _on_condition_identified(condition_id: StringName) -> void:
+	_record(&"condition_identified", {"condition_id": condition_id})
+
+
+func _on_help_requested(source_id: StringName, topic_id: StringName) -> void:
+	_record(&"help_requested", {"source_id": source_id, "topic_id": topic_id})
+
+
+func _on_dialogue_choice_made(timeline_id: StringName, choice_id: StringName) -> void:
+	_record(&"dialogue_choice_made", {"timeline_id": timeline_id, "choice_id": choice_id})

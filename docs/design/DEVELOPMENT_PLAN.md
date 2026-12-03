@@ -24,8 +24,8 @@ Demo scope (from README): one object, three to four conditions, one mentor arc s
 - [x] Confirm a Dialogic timeline plays in the web build (Dec 3, 2026: test timeline with a choice and a signal, using Dialogic's default style, plays through in Chrome, Firefox, and WebKit; test scene kept in `games/conservator/sandbox/dialogic_test/` as a check for future Dialogic upgrades)
 - [ ] Try the web build on a Chromebook (or low-spec laptop) to set a performance baseline
 - [x] Add export presets to the repo; decide whether `export_presets.cfg` is committed (committed: it holds no secrets, and CI will need it)
-- [ ] `EventBus`: define the first signals (case started/ended, tool used, condition identified, help requested, dialogue choice made)
-- [ ] `GameState`: hold current case and a decision log; listen to `EventBus`
+- [x] `EventBus`: define the first signals (case started/ended, tool used, condition identified, help requested, dialogue choice made)
+- [x] `GameState`: hold current case and a decision log; listen to `EventBus`
 - [ ] `Telemetry`: write `EventBus` events to a local log file in `user://`
 - [ ] `SaveSystem`: save and load `GameState` and `Settings` to `user://`; verify persistence in the browser
 - [ ] **Milestone 1: web smoke test**
