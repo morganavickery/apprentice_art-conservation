@@ -6,7 +6,7 @@ shader_type canvas_item;
 // Reads what is already drawn underneath, so films stack on other layers.
 // Without an overlay texture the film is a plain color, set by film_tint.
 
-#include "res://core/items/condition_mask.gdshaderinc"
+#include "res://games/conservator/items/condition_mask.gdshaderinc"
 
 uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
 // The item's base image, used only to estimate relief.

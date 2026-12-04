@@ -2,21 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bfp3ci0hbq600" path="res://games/conservator/sandbox/condition_test.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://k0t2vffspyow" path="res://games/conservator/assets/art/vos_alice_barney.jpg" id="2_base"]
-[ext_resource type="Shader" uid="uid://dpq5u58d5ow68" path="res://core/items/condition_overlay_film.gdshader" id="3_film"]
+[ext_resource type="Shader" uid="uid://dpq5u58d5ow68" path="res://games/conservator/items/condition_overlay_film.gdshader" id="3_film"]
 [ext_resource type="Texture2D" uid="uid://bltvgycxnf3dd" path="res://games/conservator/assets/conditions/surface_grime/surface_grime_vis.png" id="4_grime"]
 [ext_resource type="Texture2D" uid="uid://ceuj6074dp88l" path="res://games/conservator/assets/conditions/discolored_varnish/discolored_varnish_mask.png" id="5_varnish_mask"]
-[ext_resource type="Shader" path="res://core/items/condition_overlay.gdshader" id="6_patch"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_ground_vis.png" id="7_ground"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_shape_01.png" id="8_loss_shape_01"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_loss"]
-shader = ExtResource("6_patch")
-shader_parameter/overlay_texture = ExtResource("7_ground")
-shader_parameter/tile_count = Vector2(1, 1)
-shader_parameter/severity = 0.5
-shader_parameter/mask_softness = 0.0
-shader_parameter/severity_opacity = 0.0
-shader_parameter/tint = Color(1, 1, 1, 1)
+[ext_resource type="Shader" uid="uid://d1r6okb6avg11" path="res://games/conservator/items/condition_overlay.gdshader" id="6_patch"]
+[ext_resource type="Texture2D" uid="uid://bifanmp5tag1w" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_ground_vis.png" id="7_ground"]
+[ext_resource type="Texture2D" uid="uid://bf7da4gyabl72" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_shape_01.png" id="8_loss_shape_01"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_varnish"]
 shader = ExtResource("3_film")
@@ -24,6 +15,7 @@ shader_parameter/mask_texture = ExtResource("5_varnish_mask")
 shader_parameter/tile_count = Vector2(1, 1)
 shader_parameter/mask_tile_count = Vector2(1, 1)
 shader_parameter/mask_offset = Vector2(0, 0)
+shader_parameter/mask_from_alpha = false
 shader_parameter/severity = 0.6
 shader_parameter/max_thickness = 3.0
 shader_parameter/severity_curve = 1.5
@@ -33,6 +25,18 @@ shader_parameter/haze = 0.08
 shader_parameter/haze_color = Color(0.48, 0.39, 0.16, 1)
 shader_parameter/relief_strength = 0.2
 shader_parameter/relief_radius = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_loss"]
+shader = ExtResource("6_patch")
+shader_parameter/overlay_texture = ExtResource("7_ground")
+shader_parameter/tile_count = Vector2(1, 1)
+shader_parameter/mask_tile_count = Vector2(1, 1)
+shader_parameter/mask_offset = Vector2(0, 0)
+shader_parameter/mask_from_alpha = false
+shader_parameter/severity = 0.5
+shader_parameter/mask_softness = 0.0
+shader_parameter/severity_opacity = 0.0
+shader_parameter/tint = Color(1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_grime"]
 seed = 1894
@@ -49,6 +53,7 @@ shader_parameter/mask_texture = SubResource("NoiseTexture2D_grime")
 shader_parameter/tile_count = Vector2(1, 1)
 shader_parameter/mask_tile_count = Vector2(1, 1)
 shader_parameter/mask_offset = Vector2(0, 0)
+shader_parameter/mask_from_alpha = false
 shader_parameter/severity = 0.0
 shader_parameter/max_thickness = 4.0
 shader_parameter/severity_curve = 2.0
@@ -108,7 +113,7 @@ material = SubResource("ShaderMaterial_varnish")
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Loss" type="ColorRect" parent="Layout/Painting"]
+[node name="Loss" type="ColorRect" parent="Layout/Painting" unique_id=1658045955]
 material = SubResource("ShaderMaterial_loss")
 layout_mode = 2
 mouse_filter = 2

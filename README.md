@@ -33,7 +33,7 @@ Theoretical grounding: cognitive apprenticeship, authentic activity, and communi
 | Dialogue | [Dialogic 2](https://github.com/dialogic-godot/dialogic) | Choice-based, visual-novel-style dialogue with conditions and variables. GDScript-native, so it exports to web. All dialogue lives here. |
 | Mentor triggers | Custom mentor-rules system (`core/mentor/`) | Decides *when* the mentor speaks during cases, based on player actions, help requests, and scaffolding level, then plays the matching Dialogic timeline. |
 | Item and case data | Godot custom Resources (`.tres`) | Typed, editable in Godot's Inspector as forms, and stored as diffable text. |
-| Art | Open-access museum collections, openly licensed artists, original work | No AI-generated art. All sources tracked in the asset license log. |
+| Art | Open-access museum collections (Smithsonian Open Access first, The Met for later cases; CC0 only), openly licensed artists, original work | No AI-generated art. All sources tracked in the asset license log. |
 | Audio | Freesound and other openly licensed sources | Tactile sound feedback is central to the "satisfying" feel. |
 | Version control | Git + GitHub |    |
 | Builds | GitHub Actions → web build (**planned**) | Every push produces a current playable link for testers and SMEs. |
@@ -76,7 +76,7 @@ Launch
   └─ Studio (hub)
        └─ Case
             1. Intake       Object arrives with provenance and a request
-            2. Examination  Inspect under visual light, UV, raking light
+            2. Examination  Inspect under visible light, UV, raking light
             3. Diagnosis    Identify conditions and their likely causes
             4. Planning     Choose treatments; weigh risks
             5. Intervention Carry out treatment with tactile feedback
@@ -92,7 +92,7 @@ All mentor dialogue is scripted and choice-based, in the style of a visual novel
 * **Conversations:** intake briefings, debriefs, and story moments, with dialogue choices that let players express their reasoning and make decisions.
 * **Reactive input during cases:** remarks triggered by what the player does. A mentor rule pairs a game event with conditions and a scaffolding level, for example *player applies a treatment before testing it, scaffolding high → mentor prompts a spot test*. A reactive moment can open into a short conversation with choices.
 
-Mentor rules decide **when** the mentor speaks; Dialogic timelines hold **what** she says. Writing everything in one tool keeps all dialogue in one place.
+Mentor rules decide **when** the mentor speaks; Dialogic timelines hold **what** the mentor says. Writing everything in one tool keeps all dialogue in one place.
 
 Player dialogue choices are recorded in `GameState` alongside case decisions, so they persist in saves, appear in debugging logs, and can shape later mentor responses.
 
@@ -113,7 +113,7 @@ Detailed design: `docs/design/game_systems.md`.
 
 ### Demo scope (ISLS 2027)
 
-One object, three to four conditions, one complete mentor arc showing partial fading, two to three examination modes, and a documentation step. Playable in 10 to 15 minutes.
+One object (Hubert Vos, *Alice Barney in White Satin*, 1894; see `docs/design/case_candidates.md`), three to four conditions, one complete mentor arc showing partial fading, two to three examination modes, and a documentation step. Playable in 10 to 15 minutes.
 
 ## Architecture
 
@@ -121,8 +121,8 @@ One object, three to four conditions, one complete mentor arc showing partial fa
 
 The repository separates **reusable infrastructure** from **profession-specific content**, so later Apprentice games share the same foundation.
 
-* `core/` knows about *items, conditions, tools, cases, and mentors* in general. It never refers to conservation.
-* `games/conservator/` supplies the conservation-specific items, conditions, examination modes, art, and dialogue.
+* `core/` holds what applies across Apprentice games: apprenticeship, progression, scaffolding, and branding, plus shared infrastructure (the autoloads). It never refers to conservation.
+* `games/conservator/` supplies everything conservation-specific: items, conditions and the condition layer system, tools, treatments, examination modes, art, and dialogue.
 
 ### Condition layer system
 
@@ -210,19 +210,19 @@ All third-party assets must be openly licensed (public domain, CC0, CC BY, or si
 ├── project.godot
 ├── core/                     # Reusable Apprentice infrastructure
 │   ├── autoload/             # GameState, EventBus, Settings, SaveSystem, Telemetry
-│   ├── items/                # Item and condition Resource classes, layer compositing
-│   ├── examination/          # Examination-mode framework
 │   ├── mentor/               # Mentor-rules system and scaffolding levels
-│   ├── documentation/        # Report and form framework
+│   ├── documentation/        # Generic report and form framework (report content lives in each game)
 │   ├── onboarding/           # Preferences and (future) consent flow
 │   └── ui/                   # Shared UI components and accessibility theming
 ├── games/
 │   └── conservator/          # The Conservator's Apprentice
-│       ├── items/            # ItemDefinition resources
+│       ├── items/            # Item and condition Resource classes, layer compositing, ItemDefinition resources
 │       ├── conditions/       # ConditionDefinition resources
+│       ├── examination/      # Examination modes (visible light, UV, raking light) and switching between them
 │       ├── cases/            # Campaign case definitions
 │       ├── dialogue/         # Dialogic timelines (conversations and reactive lines)
 │       ├── mentor_rules/     # When the mentor speaks: event + condition + scaffolding level
+│       ├── sandbox/          # Test scenes (condition overlays, Dialogic web check); not part of the game
 │       └── assets/           # Art and audio (see docs/design/ASSET_PLAN.md)
 │           ├── art/          # Base images of paintings, 2048 px long edge
 │           ├── conditions/   # Overlay textures, one folder per condition_id
@@ -248,17 +248,17 @@ All third-party assets must be openly licensed (public domain, CC0, CC BY, or si
 
 ## Roadmap
 
-Detailed timeline and task list: `docs/design/DEVELOPMENT_PLAN.md`.
+Detailed, ordered task list: `docs/design/DEVELOPMENT_PLAN.md`.
 
 - [x] Pin exact Godot and Dialogic versions
 - [x] Create project skeleton
 - [x] Choose dialogue system (Dialogic 2)
-- [ ] Global systems: `GameState`, `EventBus`, `Settings`, `SaveSystem`, `Telemetry` (registered as autoload stubs)
+- [ ] Global systems: `GameState`, `EventBus`, `Settings`, `SaveSystem`, `Telemetry` (all working except `Settings`, which is still empty until the onboarding preferences screen)
 - [ ] Onboarding preferences screen
 - [ ] Condition layer system with one item and one condition
 - [ ] Examination modes: visual, UV, raking light
 - [ ] Full demo case, start to finish
-- [ ] Web build and automated publishing
+- [ ] Web build and automated publishing (web build works locally; automated publishing not started)
 - [ ] SME review pass
 - [ ] ISLS 2027 demo
 

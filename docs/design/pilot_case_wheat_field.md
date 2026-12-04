@@ -4,7 +4,7 @@
 **Holder:** The Metropolitan Museum of Art, accession 1993.132, object ID 436535.
 **Source page:** https://www.metmuseum.org/art/collection/search/436535
 
-Status: chosen as the pilot case. Candidate conditions drafted below; not yet reviewed by a conservator.
+Status: first chosen as the pilot case; now planned as the fourth case in the early campaign arc (see `case_candidates.md`). The opening case and demo object is Vos, *Alice Barney in White Satin*. Candidate conditions drafted below; not yet reviewed by a conservator.
 
 
 ## Idea
@@ -101,7 +101,7 @@ Not sourced, so not used unless a conservator confirms: varnish (presence, type,
 * **Gaps are content.** Each record section can be documented, partial, unknown, or disputed. "No record of who lined this canvas" is a real answer.
 * **Base asset is the post-treatment photo.** Condition layers recreate the painting's pre-treatment state.
 * **Examination modes map onto real images:** raking light (detail photographs), X-radiography (the real X-radiograph). UV has no real image and would be authored.
-* **Data model:** items need sourced reference records (overview, technical notes, condition and treatment history, provenance, exhibition history, citations), kept generic in `core/` and filled in under `games/conservator/`.
+* **Data model:** items need sourced reference records (overview, technical notes, condition and treatment history, provenance, exhibition history, citations), defined with the item data model in `games/conservator/`, since they are specific to art objects.
 * **Looking something up is an action.** It should go through `EventBus`, so mentor rules can react and Telemetry can log it.
 
 

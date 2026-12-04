@@ -15,6 +15,7 @@ Guidance for Claude Code working in this repository. Read `README.md` first; it 
 ## Architecture rules
 
 * `core/` is game-agnostic. It must never reference conservation, conservators, or any profession-specific content. Profession-specific content lives in `games/conservator/`. Later Apprentice games will reuse `core/`.
+* **What goes where:** anything conservation-specific (items, conditions and condition layers, tools, treatments, examination modes) goes in `games/conservator/`. Anything about apprenticeship, progression, scaffolding, or branding, which applies across games, goes in `core/`. Where a system has both, split it: mechanics in `core/` (e.g., inquiry, reversibility levels, XP and ranks, the generic report form), conservation content in `games/conservator/` (e.g., treatments, tools, rank names, the condition and treatment report).
 * **Global systems are autoloads:** `GameState`, `EventBus`, `Settings`, `SaveSystem`, `Telemetry` (plus `Dialogic`, registered by the plugin).
 * **All meaningful player actions are emitted through** `EventBus` and recorded in `GameState`. Saving, logging, and mentor reactions all read from these; do not create parallel state.
 * **Item and condition data are custom Godot Resources** (`.tres`), designed to be easy to edit in the Inspector. Follow the condition-layer structure in the README.

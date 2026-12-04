@@ -4,7 +4,7 @@ shader_type canvas_item;
 // For conditions that cover the surface, such as losses or fills.
 // Severity 0 shows nothing; severity 1 covers the whole mask at full opacity.
 
-#include "res://core/items/condition_mask.gdshaderinc"
+#include "res://games/conservator/items/condition_mask.gdshaderinc"
 
 // Width of the fade at the mask's edge. 0 gives a hard edge.
 uniform float mask_softness : hint_range(0.0, 0.5) = 0.15;

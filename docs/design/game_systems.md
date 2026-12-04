@@ -1,6 +1,6 @@
 # Game Systems: Inquiry, Consequences, Progression
 
-Series-level design for three systems that sit on top of the case flow. All three are game-agnostic and belong in `core/`; profession-specific content (questions, treatments, tools, ranks) lives under `games/<game>/`.
+Series-level design for three systems that sit on top of the case flow. The mechanics of all three are game-agnostic and belong in `core/` (inquiry and answer status, reversibility levels, XP, ranks, scaffolding); profession-specific content (questions, treatments, tools, rank names and what each rank permits) lives under `games/<game>/`.
 
 
 ## 1. Inquiry: asking questions
@@ -99,15 +99,15 @@ From background reading (Wikipedia: *Paintings conservator*; *Conservation and r
 |----|----|----|
 | 1. Technician | Visible light, magnification, raking light, UV fluorescence | Documentation, surface cleaning (after spot tests) |
 | 2. Assistant conservator | Infrared reflectography, X-radiography | Varnish removal, consolidation of loose paint |
-| 3. Associate conservator | XRF and macro-XRF, multispectral and infrared false color, cross-section sampling (invasive) | Filling losses, inpainting, varnishing |
-| 4. Conservator | Terahertz imaging, laser-based analysis | Structural work: tear repair, strip-lining, lining removal, facing |
+| 3. Associate conservator | XRF and macro-XRF, multispectral and infrared false color, cross-section sampling (invasive) | Retouching / overpaint removal, filling losses, inpainting, varnishing |
+| 4. Conservator | Terahertz imaging, laser-based analysis | Structural work: humidification and flattening, tear repair, strip-lining, lining removal, facing |
 
 Historical treatments now considered harmful in many cases (full lining, cradling, transfer) appear in objects' histories rather than as player options, so players learn how practice has changed.
 
 
 ## Data model additions (draft)
 
-Generic names for `core/`; to be finalized with the Phase 1 data model.
+To be finalized with the Phase 1 data model. `InquiryQuestion`, `InquiryAnswer`, and `Rank` are mechanics and go in `core/`; `TreatmentStep` and `ExaminationTool` are conservation-specific and go in `games/conservator/`.
 
 ```
 InquiryQuestion

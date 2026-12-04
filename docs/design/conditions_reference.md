@@ -314,14 +314,14 @@ Historical only (appear in object histories, not as player options): full lining
 | Spatula | Filling | Spatula sprite, fill putty |
 | Palette | Inpainting color matching | Palette with mixed colors |
 | Weights and moisture | Humidification and flattening | Blotter, weights sprites |
-| Camera / report form | Documentation | Report UI (in `core/documentation/`) |
+| Camera / report form | Documentation | Report UI (form framework in `core/documentation/`; report content in `games/conservator/`) |
 
 
 ## Open questions
 
 - [ ] SME review of every condition, treatment, reversibility level, and rank
-- [ ] Which conditions the opening case (Vos) needs, and their exact assets
-- [ ] Base image working resolution (affects every overlay and mask)
+- [x] Which conditions the opening case (Vos) needs, and their exact assets: surface grime, discolored varnish, paint loss (edges); assets listed in `ASSET_PLAN.md` Step 3
+- [x] Base image working resolution (affects every overlay and mask): 2048 px on the long edge for now (see `ASSET_PLAN.md` Step 0)
 - [x] Shared texture library vs. per-painting overlays: shared, painting-neutral library for both modes
 - [ ] Reverse-of-canvas views: one generic back per support type (consistent with the neutral library)?
 - [ ] How library textures scale across paintings of very different sizes and resolutions
