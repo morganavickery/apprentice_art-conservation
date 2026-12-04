@@ -46,12 +46,12 @@ Uses the Vos opener (*Alice Barney in White Satin*), confirmed in Step 0. Its co
 
 One page per condition. Label each image with its source URL and exactly what it shows.
 
-- [ ] **Surface grime:** cleaning windows where only grime was removed. Note the color and where grime collects (recesses, bottom edge).
-- [ ] **Discolored varnish:** half-cleaned paintings and cleaning windows. Use the eyedropper to record the color of the same paint under varnish and after cleaning. Three to five of these pairs are the input for the varnish shader.
-- [ ] **Varnish under UV:** greenish fluorescence of natural resin varnish; retouching showing as dark patches.
-- [ ] **Varnish mid-removal:** streaky, uneven, partly dissolved.
-- [ ] **Paint losses:** edge losses showing ground, losses down to canvas; raking-light photos showing depth.
-- [ ] **Fills before inpainting:** white putty, level with the surface.
+- [x] **Surface grime:** cleaning windows where only grime was removed. Note the color and where grime collects (recesses, bottom edge).
+- [x] **Discolored varnish:** half-cleaned paintings and cleaning windows. Use the eyedropper to record the color of the same paint under varnish and after cleaning. Three to five of these pairs are the input for the varnish shader.
+- [x] **Varnish under UV:** greenish fluorescence of natural resin varnish; retouching showing as dark patches.
+- [x] **Varnish mid-removal:** streaky, uneven, partly dissolved.
+- [x] **Paint losses:** edge losses showing ground, losses down to canvas; raking-light photos showing depth.
+- [x] **Fills before inpainting:** white putty, level with the surface.
 
 Done when each condition has three to five images you could point to and say "this is what it looks like."
 
