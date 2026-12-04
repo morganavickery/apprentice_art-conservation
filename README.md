@@ -148,7 +148,7 @@ ConditionDefinition
   material, mask          (how it looks: overlay shader and distribution mask)
 ```
 
-Severity is a parameter rather than a separate condition, so one illustration serves many cases. Campaign details (narrative, scaffolding level, dialogue references) belong to the case that uses an item, not the item, so infinite mode uses items as they are. The item's sourced reference record (provenance, technical notes, history) comes with the case file in Phase 2. Classes: `games/conservator/items/`.
+Severity is a parameter rather than a separate condition, so one illustration serves many cases. Campaign details (narrative, scaffolding level, dialogue references) belong to the case that uses an item, not the item, so infinite mode uses items as they are. The item's sourced reference record (provenance, technical notes, history) comes with the case file in Phase 2. Classes: `games/conservator/items/`. `ItemView` draws an item: the base image with one overlay per condition instance, stacked by stratum, so the painting's physical layers set the drawing order.
 
 Condition overlays come from a painting-neutral texture library that can be applied to any item, in both modes. Campaign cases apply the conditions an object historically had, but the overlays need not match where those conditions appeared on the real object: fidelity is in the treatments, sequences, and methods, not the visuals. Details: `docs/design/conditions_reference.md`.
 
