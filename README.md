@@ -130,27 +130,25 @@ Every item is a clean base asset plus a set of compositable **condition layers**
 
 ```
 ItemDefinition
-  base_asset
-  provenance
+  id, title, creator, date, medium, credit_line
+  base_image              (the post-treatment photo)
   conditions: [ConditionInstance]
       condition: ConditionDefinition
       severity: 0.0 – 1.0
-  campaign_metadata (optional)
-      narrative
-      scaffolding_level
-      dialogue references
+      region, layout_seed (placement)
+      source              (where the record says the item had it)
 
 ConditionDefinition
   id, display_name
-  visual_layer
+  stratum                 (which layer of the painting it lives on)
   cause
-  diagnostic_tools        (which examination modes reveal it)
-  treatments
-  treatment_risks
+  revealed_by             (which examination modes reveal it)
+  treatments              (risks will live on each treatment step)
   if_untreated
+  material, mask          (how it looks: overlay shader and distribution mask)
 ```
 
-The campaign uses the full structure. Infinite mode uses everything except `campaign_metadata`. Severity is a parameter rather than a separate condition, so one illustration serves many cases.
+Severity is a parameter rather than a separate condition, so one illustration serves many cases. Campaign details (narrative, scaffolding level, dialogue references) belong to the case that uses an item, not the item, so infinite mode uses items as they are. The item's sourced reference record (provenance, technical notes, history) comes with the case file in Phase 2. Classes: `games/conservator/items/`.
 
 Condition overlays come from a painting-neutral texture library that can be applied to any item, in both modes. Campaign cases apply the conditions an object historically had, but the overlays need not match where those conditions appeared on the real object: fidelity is in the treatments, sequences, and methods, not the visuals. Details: `docs/design/conditions_reference.md`.
 

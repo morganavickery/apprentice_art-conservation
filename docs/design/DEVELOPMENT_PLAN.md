@@ -35,7 +35,7 @@ Demo scope (from README): one object, three to four conditions, one mentor arc s
 
 - [x] Define the opening case conditions (Dec 4, 2026: Vos, *Alice Barney in White Satin*: surface grime, discolored varnish, edge losses, from the SAAM treatment record; see `case_candidates.md` and `conditions_reference.md`. Drafted from published sources; conservator review happens at SME review #1, once the prototype is further along)
 - [x] Choose primary art sources (e.g., Met Open Access, Smithsonian Open Access) and record the choice in `docs/design/` (Dec 4, 2026: Smithsonian Open Access, CC0 images only, for the opener and early campaign; Met Open Access for *Wheat Field with Cypresses* later. See Open decisions)
-- [ ] `games/conservator/items/`: `ItemDefinition`, `ConditionDefinition`, `ConditionInstance` Resource classes (conservation-specific, so not in `core/`)
+- [x] `games/conservator/items/`: `ItemDefinition`, `ConditionDefinition`, `ConditionInstance` Resource classes (conservation-specific, so not in `core/`) (Dec 4, 2026: data only; an item with one condition saves to `.tres` and loads back. Campaign details moved off the item onto a future case definition)
 - [ ] Layer compositing: base asset + condition visual layers, with severity as a parameter
 - [ ] Mock up condition overlays for the opening case (see `conditions_reference.md`; step-by-step in `ASSET_PLAN.md`)
 - [ ] One item and one condition authored as `.tres` in `games/conservator/`
