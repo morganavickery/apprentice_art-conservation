@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ConditionDefinition" format=3]
+
+[ext_resource type="Shader" path="res://games/conservator/items/condition_overlay_film.gdshader" id="1_lqprs"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/surface_grime/surface_grime_vis.png" id="2_cjx6v"]
+[ext_resource type="Script" path="res://games/conservator/items/condition_definition.gd" id="3_h2is3"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgqo8"]
+seed = 1894
+frequency = 0.004
+fractal_octaves = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5hrxj"]
+shader = ExtResource("1_lqprs")
+shader_parameter/overlay_texture = ExtResource("2_cjx6v")
+shader_parameter/max_thickness = 4.0
+shader_parameter/severity_curve = 2.0
+shader_parameter/mask_variation = 0.8
+shader_parameter/film_tint = Color(1, 1, 1, 1)
+shader_parameter/haze = 0.15
+shader_parameter/haze_color = Color(0.73, 0.7, 0.65, 1)
+shader_parameter/relief_strength = 0.5
+shader_parameter/relief_radius = 6.0
+
+[resource]
+script = ExtResource("3_h2is3")
+id = &"surface_grime"
+display_name = "Surface grime"
+cause = "Dust, soot, smoke, handling, and airborne pollutants settling on the surface."
+revealed_by = Array[StringName]([&"visible"])
+treatments = Array[StringName]([&"spot_test", &"surface_cleaning"])
+material = SubResource("ShaderMaterial_5hrxj")
+mask_noise = SubResource("FastNoiseLite_lgqo8")

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://games/conservator/assets/art/vos_alice_barney.jpg" id="1_p83tf"]
+[ext_resource type="Script" path="res://games/conservator/items/condition_instance.gd" id="2_vu3pu"]
+[ext_resource type="Resource" path="res://games/conservator/conditions/surface_grime.tres" id="3_wgaob"]
+[ext_resource type="Resource" path="res://games/conservator/conditions/discolored_varnish.tres" id="4_sy0ei"]
+[ext_resource type="Resource" path="res://games/conservator/conditions/paint_loss.tres" id="5_g00qn"]
+[ext_resource type="Script" path="res://games/conservator/items/item_definition.gd" id="6_pppau"]
+
+[sub_resource type="Resource" id="Resource_kgvb6"]
+script = ExtResource("2_vu3pu")
+condition = ExtResource("3_wgaob")
+layout_seed = 2096
+source = "Surface dirt. SAAM blog, \"Spring Cleaning for Alice Pike Barney\" (2011): https://americanart.si.edu/blog/eye-level/2011/12/835/spring-cleaning-alice-pike-barney"
+
+[sub_resource type="Resource" id="Resource_k4qrs"]
+script = ExtResource("2_vu3pu")
+condition = ExtResource("4_sy0ei")
+severity = 0.6
+layout_seed = 1894
+source = "Yellowed natural resin varnish. SAAM blog, \"Spring Cleaning for Alice Pike Barney\" (2011): https://americanart.si.edu/blog/eye-level/2011/12/835/spring-cleaning-alice-pike-barney"
+
+[sub_resource type="Resource" id="Resource_4075t"]
+script = ExtResource("2_vu3pu")
+condition = ExtResource("5_g00qn")
+severity = 0.3
+region = "edges"
+layout_seed = 1995
+source = "Small losses along the edge. SAAM blog, \"Spring Cleaning for Alice Pike Barney\" (2011): https://americanart.si.edu/blog/eye-level/2011/12/835/spring-cleaning-alice-pike-barney"
+
+[resource]
+script = ExtResource("6_pppau")
+id = &"vos_alice_barney"
+title = "Alice Barney in White Satin"
+creator = "Hubert Vos"
+date = "1894"
+medium = "Oil on canvas"
+credit_line = "Hubert Vos, Alice Barney in White Satin, 1894, oil on canvas, Smithsonian American Art Museum, Gift of Laura Dreyfus Barney and Natalie Clifford Barney in memory of their mother, Alice Pike Barney, 1976.154"
+base_image = ExtResource("1_p83tf")
+conditions = Array[ExtResource("2_vu3pu")]([SubResource("Resource_kgvb6"), SubResource("Resource_k4qrs"), SubResource("Resource_4075t")])

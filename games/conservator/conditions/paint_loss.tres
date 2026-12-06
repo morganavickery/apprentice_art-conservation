@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ConditionDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_shape_01.png" id="1_i2rdu"]
+[ext_resource type="Shader" path="res://games/conservator/items/condition_overlay.gdshader" id="2_s16bd"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_ground_vis.png" id="3_mkteb"]
+[ext_resource type="Script" path="res://games/conservator/items/condition_definition.gd" id="4_bqatc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jxvqq"]
+shader = ExtResource("2_s16bd")
+shader_parameter/overlay_texture = ExtResource("3_mkteb")
+shader_parameter/mask_softness = 0.0
+shader_parameter/severity_opacity = 0.0
+shader_parameter/tint = Color(1, 1, 1, 1)
+
+[resource]
+script = ExtResource("4_bqatc")
+id = &"paint_loss"
+display_name = "Paint loss"
+stratum = 4
+cause = "Flaking, abrasion, impact, or tears, leaving the ground or bare support exposed."
+revealed_by = Array[StringName]([&"visible", &"raking"])
+treatments = Array[StringName]([&"filling", &"inpainting"])
+material = SubResource("ShaderMaterial_jxvqq")
+mask_kind = 2
+mask_shapes = Array[Texture2D]([ExtResource("1_i2rdu")])

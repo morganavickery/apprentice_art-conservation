@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ConditionDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/discolored_varnish/discolored_varnish_mask.png" id="1_anpee"]
+[ext_resource type="Shader" path="res://games/conservator/items/condition_overlay_film.gdshader" id="2_6j6nl"]
+[ext_resource type="Script" path="res://games/conservator/items/condition_definition.gd" id="3_dgaes"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5gl3g"]
+shader = ExtResource("2_6j6nl")
+shader_parameter/max_thickness = 3.0
+shader_parameter/severity_curve = 1.5
+shader_parameter/mask_variation = 0.25
+shader_parameter/film_tint = Color(0.93, 0.88, 0.74, 1)
+shader_parameter/haze = 0.08
+shader_parameter/haze_color = Color(0.48, 0.39, 0.16, 1)
+shader_parameter/relief_strength = 0.2
+shader_parameter/relief_radius = 6.0
+
+[resource]
+script = ExtResource("3_dgaes")
+id = &"discolored_varnish"
+display_name = "Discolored varnish"
+stratum = 6
+cause = "Natural resin varnish yellows and darkens with age. It may also be non-original, added later."
+revealed_by = Array[StringName]([&"visible", &"uv"])
+treatments = Array[StringName]([&"spot_test", &"varnish_removal", &"varnishing"])
+material = SubResource("ShaderMaterial_5gl3g")
+mask_kind = 1
+mask_map = ExtResource("1_anpee")
