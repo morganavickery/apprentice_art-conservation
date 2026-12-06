@@ -1,6 +1,11 @@
 [gd_resource type="Resource" script_class="ConditionDefinition" format=3]
 
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_shape_01.png" id="1_i2rdu"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_01_vis.png" id="1_edge_01"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_02_vis.png" id="1_edge_02"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_03_vis.png" id="1_edge_03"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_04_vis.png" id="1_edge_04"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_05_vis.png" id="1_edge_05"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_06_vis.png" id="1_edge_06"]
 [ext_resource type="Shader" path="res://games/conservator/items/condition_overlay.gdshader" id="2_s16bd"]
 [ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_ground_vis.png" id="3_mkteb"]
 [ext_resource type="Script" path="res://games/conservator/items/condition_definition.gd" id="4_bqatc"]
@@ -22,4 +27,4 @@ revealed_by = Array[StringName]([&"visible", &"raking"])
 treatments = Array[StringName]([&"filling", &"inpainting"])
 material = SubResource("ShaderMaterial_jxvqq")
 mask_kind = 2
-mask_shapes = Array[Texture2D]([ExtResource("1_i2rdu")])
+mask_shapes = Array[Texture2D]([ExtResource("1_edge_01"), ExtResource("1_edge_02"), ExtResource("1_edge_03"), ExtResource("1_edge_04"), ExtResource("1_edge_05"), ExtResource("1_edge_06")])

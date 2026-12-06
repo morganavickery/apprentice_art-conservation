@@ -77,7 +77,7 @@ Goal: prove the chain *Material Maker → PNG → Godot* works before making eve
 
 **Paint loss (edges)**
 
-- [ ] **Krita:** 8 to 12 irregular loss shapes, white on transparent, varied sizes and ragged edges → `conditions/paint_loss/paint_loss_edge_01_vis.png`, `paint_loss_cluster_01_vis.png`, … (these act as masks: the ground shows through them). See the loss shape spec below.
+- [x] **Krita:** 8 to 12 irregular loss shapes, white on transparent, varied sizes and ragged edges → `conditions/paint_loss/paint_loss_edge_01_vis.png`, `paint_loss_cluster_01_vis.png`, … (these act as masks: the ground shows through them). See the loss shape spec below. (Dec 6, 2026: 18 shapes in: 6 `edge`, 7 `cluster`, 5 `patch`; no `crack` yet. The edge shapes are wired into `paint_loss.tres` and the sandbox; cluster and patch wait for an interior `ShapeMask` preset)
 - [x] **Material Maker:** ground texture, off-white with faint canvas weave, tileable → `conditions/paint_loss/paint_loss_ground_vis.png`
 - [ ] **Laigter:** a normal map for each loss shape, edges recessed → `conditions/paint_loss/paint_loss_edge_01_rak.png`, … If a loss looks raised instead of sunken under the light, use Laigter's invert option.
 - [ ] **Material Maker:** smooth white fill putty → `conditions/paint_loss/paint_loss_prog.png`
@@ -93,6 +93,7 @@ Godot's `ShapeMask` (`games/conservator/items/shape_mask.gd`) places these shape
 | `edge` | 5 | the `edges` preset (Vos, Wheat Field) | A ragged band with its flat side along the bottom of the canvas. Godot rotates it to whichever edge it is placed on. |
 | `cluster` | 4 | interior presets (scattered patches, single spot) | A group of angular flakes away from any edge. |
 | `crack` | 2 | interior presets | A thin line of small flecks, as along a crack or old fold. |
+| `patch` | 5 | interior presets (single spot) | One larger loss with no detached flakes. Added Dec 6, 2026, when the drawn set arrived. |
 
 All kinds:
 
