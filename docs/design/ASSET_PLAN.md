@@ -32,7 +32,7 @@ Uses the Vos opener (*Alice Barney in White Satin*), confirmed in Step 0. Its co
 | Krita | Hand-drawn shapes and sprites: loss shapes, tool sprites, touch-ups to exported textures |
 | Laigter | Normal maps from Krita shapes (for raking light) |
 | Godot | Masks (`NoiseTexture2D`, seeded, or library shapes placed by `ShapeMask`) and color shifts (shaders). |
-| Canva | Reference boards; cleanup of your own photos (e.g., background remover, Magic Eraser). Don't put Canva stock media into assets: its license isn't open. |
+| Canva | Reference boards; cleanup of your own photos (e.g., background remover, Magic Eraser). Library elements adapted by hand may go into assets (Dec 27, 2026: the crack-style sets); log each under the Canva Content License. |
 
 
 ## Step 0: Decisions
@@ -97,7 +97,7 @@ Godot's `ShapeMask` (`games/conservator/items/shape_mask.gd`) places these shape
 
 All kinds:
 
-* **Canvas:** 512 × 512 px, transparent background. In game a shape is drawn between about 90 and 430 px wide on a 2048 px painting, so 512 is never enlarged.
+* **Canvas:** 512 × 512 px, transparent background. In game a shape is drawn between about 50 and 200 px wide on a 2048 px painting, so 512 is never enlarged.
 * **Color:** anything; only transparency is used. White is easiest to check.
 * **Fill:** fully opaque inside the loss, with crisp edges. No soft, textured, or semi-transparent brushes: partial transparency shows as partial loss.
 * **Edges:** many short straight segments that jog every 10 to 30 px, breaking along the crack network. Avoid long straight lines and smooth curves.

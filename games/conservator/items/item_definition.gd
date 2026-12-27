@@ -18,3 +18,9 @@ extends Resource
 @export_multiline var credit_line: String
 @export var base_image: Texture2D
 @export var conditions: Array[ConditionInstance] = []
+## Color of every crack-style condition on this item (craquelure, cupped
+## cracking, flaking paint), so they read as one network: e.g. cream where
+## cracks open to the ground, dark brown where they hold dirt. Multiplied
+## with the condition's overlay texture (the ground), so white gives cream
+## cracks that match paint losses.
+@export var crack_color := Color(0.16, 0.12, 0.09)

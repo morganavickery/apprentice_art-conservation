@@ -90,6 +90,9 @@ func _add_layer(instance: ConditionInstance, base_size: Vector2) -> void:
 	layer_material.set_shader_parameter("tile_count", base_size / (overlay.get_size() if overlay else base_size))
 	layer_material.set_shader_parameter("base_texture", item.base_image)
 	layer_material.set_shader_parameter("severity", instance.severity)
+	# Crack-style shaders all take the item's crack color, so they match.
+	if _has_uniform(layer_material.shader, "crack_color"):
+		layer_material.set_shader_parameter("crack_color", item.crack_color)
 
 	match definition.mask_kind:
 		ConditionDefinition.MaskKind.NOISE:
@@ -135,11 +138,29 @@ func _add_layer(instance: ConditionInstance, base_size: Vector2) -> void:
 func _rebuild_shape_mask(instance: ConditionInstance) -> void:
 	var layer_material := (_layers[instance] as ColorRect).material as ShaderMaterial
 	var size := Vector2i(item.base_image.get_size() / 2.0)
-	var mask := ShapeMask.build(instance.condition.mask_shapes, size, instance.region,
-			instance.layout_seed, layer_material.get_shader_parameter("severity"))
+	var definition := instance.condition
+	var mask := ShapeMask.build(definition.mask_shapes, size, instance.region,
+			instance.layout_seed, layer_material.get_shader_parameter("severity"),
+			definition.shape_size, definition.shape_density, definition.shape_edge_fit,
+			definition.shape_feather)
 	layer_material.set_shader_parameter("mask_texture", mask)
+
+
+## Re-places an instance's shapes, e.g. after its region changed in a sandbox.
+func rebuild_layer(instance: ConditionInstance) -> void:
+	if _layers.has(instance) and instance.condition.mask_kind == ConditionDefinition.MaskKind.SHAPES:
+		_rebuild_shape_mask(instance)
 
 
 ## True for shaders that read the screen texture (the film shaders).
 static func _reads_screen(shader: Shader) -> bool:
 	return shader != null and shader.code.contains("hint_screen_texture")
+
+
+static func _has_uniform(shader: Shader, uniform_name: String) -> bool:
+	if shader == null:
+		return false
+	for uniform in shader.get_shader_uniform_list():
+		if uniform.name == uniform_name:
+			return true
+	return false

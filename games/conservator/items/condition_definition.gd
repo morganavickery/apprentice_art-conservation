@@ -55,3 +55,14 @@ enum MaskKind {
 @export var mask_map: Texture2D
 ## Used when mask_kind is SHAPES.
 @export var mask_shapes: Array[Texture2D] = []
+## SHAPES: smallest and largest shape, as fractions of the item's short side,
+## before severity (which scales them by 0.7 to 1.1).
+@export var shape_size := Vector2(0.06, 0.15)
+## SHAPES: shapes placed at full severity, per short-side length of edge
+## (edges region) or per short-side square of area (overall region).
+@export var shape_density := 5.0
+## SHAPES: how shapes meet the item's edge in the edges region.
+@export var shape_edge_fit := ShapeMask.EdgeFit.FLAT_SIDE
+## SHAPES: fades each shape out toward a round edge over this fraction of its
+## radius, for textures that fill their whole canvas (0 = no fade).
+@export_range(0.0, 1.0, 0.01) var shape_feather := 0.0

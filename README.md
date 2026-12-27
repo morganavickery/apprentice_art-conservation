@@ -220,7 +220,7 @@ All third-party assets must be openly licensed (public domain, CC0, CC BY, or si
 │       ├── cases/            # Campaign case definitions
 │       ├── dialogue/         # Dialogic timelines (conversations and reactive lines)
 │       ├── mentor_rules/     # When the mentor speaks: event + condition + scaffolding level
-│       ├── sandbox/          # Test scenes (condition overlays, Dialogic web check); not part of the game
+│       ├── sandbox/          # Test scenes (condition overlays, crack styles, Dialogic web check); not part of the game
 │       └── assets/           # Art and audio (see docs/design/ASSET_PLAN.md)
 │           ├── art/          # Base images of paintings, 2048 px long edge
 │           ├── conditions/   # Overlay textures, one folder per condition_id

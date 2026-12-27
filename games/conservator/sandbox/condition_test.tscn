@@ -7,12 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://ceuj6074dp88l" path="res://games/conservator/assets/conditions/discolored_varnish/discolored_varnish_mask.png" id="5_varnish_mask"]
 [ext_resource type="Shader" uid="uid://d1r6okb6avg11" path="res://games/conservator/items/condition_overlay.gdshader" id="6_patch"]
 [ext_resource type="Texture2D" uid="uid://bifanmp5tag1w" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_ground_vis.png" id="7_ground"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_01_vis.png" id="8_loss_edge_01"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_02_vis.png" id="8_loss_edge_02"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_03_vis.png" id="8_loss_edge_03"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_04_vis.png" id="8_loss_edge_04"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_05_vis.png" id="8_loss_edge_05"]
-[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_06_vis.png" id="8_loss_edge_06"]
+[ext_resource type="Texture2D" uid="uid://3wu8mtyf80vj" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_01_vis.png" id="8_loss_edge_01"]
+[ext_resource type="Texture2D" uid="uid://cpqyjthvlthn3" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_02_vis.png" id="8_loss_edge_02"]
+[ext_resource type="Texture2D" uid="uid://c0ifyseqtj526" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_03_vis.png" id="8_loss_edge_03"]
+[ext_resource type="Texture2D" uid="uid://d27seapbuef5l" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_04_vis.png" id="8_loss_edge_04"]
+[ext_resource type="Texture2D" uid="uid://dto6thgbgdcq2" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_05_vis.png" id="8_loss_edge_05"]
+[ext_resource type="Texture2D" uid="uid://c6xm48b1loj07" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_edge_06_vis.png" id="8_loss_edge_06"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_varnish"]
 shader = ExtResource("3_film")

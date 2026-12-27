@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ConditionDefinition" format=3]
+
+[ext_resource type="Shader" path="res://games/conservator/items/crack_overlay.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/paint_loss/paint_loss_ground_vis.png" id="2_ground"]
+[ext_resource type="Script" path="res://games/conservator/items/condition_definition.gd" id="3_script"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_01_vis.png" id="4_shape_01"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_02_vis.png" id="4_shape_02"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_03_vis.png" id="4_shape_03"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_04_vis.png" id="4_shape_04"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_05_vis.png" id="4_shape_05"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_06_vis.png" id="4_shape_06"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_07_vis.png" id="4_shape_07"]
+[ext_resource type="Texture2D" path="res://games/conservator/assets/conditions/flaking_paint/flaking_paint_08_vis.png" id="4_shape_08"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crack"]
+shader = ExtResource("1_shader")
+shader_parameter/overlay_texture = ExtResource("2_ground")
+shader_parameter/shadow_below_alpha = 0.0
+shader_parameter/highlight_strength = 0.4
+
+[resource]
+script = ExtResource("3_script")
+id = &"flaking_paint"
+display_name = "Flaking paint"
+stratum = 4
+cause = "Poor adhesion between paint and ground or support; movement of the support with humidity; age."
+revealed_by = Array[StringName]([&"visible", &"raking", &"magnification"])
+treatments = Array[StringName]([&"consolidation"])
+material = SubResource("ShaderMaterial_crack")
+mask_kind = 2
+mask_shapes = Array[Texture2D]([ExtResource("4_shape_01"), ExtResource("4_shape_02"), ExtResource("4_shape_03"), ExtResource("4_shape_04"), ExtResource("4_shape_05"), ExtResource("4_shape_06"), ExtResource("4_shape_07"), ExtResource("4_shape_08")])
+shape_size = Vector2(0.35, 0.7)
+shape_density = 3.0
+shape_edge_fit = 1
+shape_feather = 0.35

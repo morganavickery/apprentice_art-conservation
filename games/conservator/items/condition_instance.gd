@@ -8,7 +8,7 @@ extends Resource
 ## 0 shows nothing; 1 is the condition at its worst.
 @export_range(0.0, 1.0, 0.01) var severity: float = 0.5
 ## Where on the item the condition is placed (conditions_reference.md,
-## "Placement"). ShapeMask implements "edges" so far; noise and map masks
+## "Placement"). ShapeMask implements "edges" and "overall" so far; noise and map masks
 ## cover the whole item.
 @export_enum("overall", "edges", "corners", "lower_half", "upper_half", "scattered", "single_spot")
 var region: String = "overall"
