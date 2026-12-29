@@ -2,7 +2,7 @@
 
 **Apprentice** is a series of cozy, workbench-style simulation games about niche professional practice. Each game places the player inside the work of an under-known profession, apprenticing under a mentor who models expert noticing early and steps back as the player's judgment develops.
 
-The first game, **The Conservator's Apprentice**, is set in an art and manuscript conservation studio. Players diagnose damage, test materials, make treatment decisions, and document their findings.
+The first game, **The Conservator's Apprentice**, is set in a painting conservation studio. Players diagnose damage, test materials, make treatment decisions, and document their findings.
 
 > **Status:** Prototype / proof of concept, in development as a playable demo for ISLS 2027. Expect things to change.
 
@@ -19,24 +19,29 @@ These shape technical decisions as much as content decisions:
 * **Accessible by default.** Players set their own gameplay and usability preferences during onboarding.
 * **No AI agents in the game.** All dialogue is human-written and scripted. Players make choices from authored options; there is no free-text input and no generative AI at runtime.
 
-Theoretical grounding: cognitive apprenticeship, authentic activity, and communities of practice. Target audience: youth, particularly those underrepresented in STEM, in informal and out-of-school contexts.
+Theoretical grounding: cognitive apprenticeship, authentic activity (including communities of practice and legitimate peripheral participation), and scaffolding. Target audience: players familiar with the cozy simulation genre. This is a single-player, comfy game for self-directed play, not designed for formal educational settings or group play. It may open up possibilities for players who have never encountered these professions as real career paths.
 
 
 ## Tech stack
+
+### At a glance
 
 | Layer | Choice | Why |
 |----|----|----|
 | Engine | [Godot 4](https://godotengine.org/) (version pinned below) | Free and open source, no licensing fees. 2D is first-class. Exports to web and all desktop platforms. |
 | Language | GDScript | Similar to Python, native to Godot, and fully supported in web exports (C# is not). |
+| Renderer | Compatibility (OpenGL ES 3 / WebGL 2) | The only Godot renderer that runs in the browser; also the lightest option for Chromebooks and older school hardware. |
 | Presentation | 2D, fixed workbench view | Immersion comes from feedback density and object authenticity, not dimensionality. |
 | UI | Figma prototypes → Godot Control nodes | The interface *is* the world; designed like an application, built with Godot's box-model UI system. |
 | Dialogue | [Dialogic 2](https://github.com/dialogic-godot/dialogic) | Choice-based, visual-novel-style dialogue with conditions and variables. GDScript-native, so it exports to web. All dialogue lives here. |
 | Mentor triggers | Custom mentor-rules system (`core/mentor/`) | Decides *when* the mentor speaks during cases, based on player actions, help requests, and scaffolding level, then plays the matching Dialogic timeline. |
 | Item and case data | Godot custom Resources (`.tres`) | Typed, editable in Godot's Inspector as forms, and stored as diffable text. |
+| Condition rendering | Godot `canvas_item` shaders (`.gdshader`) | Condition overlays (grime, varnish film, losses) are composited at runtime on top of a clean base image, so severity is a parameter rather than a new image. |
+| Saves and logs | JSON / JSON Lines in Godot's `user://` | No database or server. `user://` is a folder on desktop and browser storage (IndexedDB) on web. |
 | Art | Open-access museum collections (Smithsonian Open Access first, The Met for later cases; CC0 only), openly licensed artists, original work | No AI-generated art. All sources tracked in the asset license log. |
 | Audio | Freesound and other openly licensed sources | Tactile sound feedback is central to the "satisfying" feel. |
 | Version control | Git + GitHub |    |
-| Builds | GitHub Actions → web build (**planned**) | Every push produces a current playable link for testers and SMEs. |
+| Builds | Godot export presets, run locally; GitHub Actions → web build (**planned**) | Every push produces a current playable link for testers and SMEs. |
 
 ### Pinned versions
 
@@ -47,16 +52,68 @@ Theoretical grounding: cognitive apprenticeship, authentic activity, and communi
 
 Everyone working on the project, and any automated builds, must use these exact versions.
 
+### Runtime dependencies
+
+What ships inside the game:
+
+* **Godot engine** (MIT license), via its export templates for each platform.
+* **Dialogic 2** (MIT license), the only third-party plugin. It is vendored (committed) in `addons/dialogic/`, so cloning the repository is enough to build; there is no package manager. Files in `addons/` are never edited by hand.
+
+There are no other libraries, no runtime services, and no network calls. Everything else in the game is project code (GDScript and shaders in `core/` and `games/`) or logged, openly licensed assets.
+
+### Project configuration
+
+Key settings in `project.godot`:
+
+* **Autoloads** (global singletons Godot creates at startup): `Dialogic`, `EventBus`, `Settings`, `GameState`, `SaveSystem`, `Telemetry`. See [Global systems](#global-systems-autoloads).
+* **Viewport:** 1920 × 1080 base resolution, `canvas_items` stretch mode with `expand` aspect, so the workbench scales to any window or browser size.
+* **Renderer:** `gl_compatibility` on every platform.
+* **Main scene:** currently a sandbox scene (`games/conservator/sandbox/condition_test.tscn`) while the condition layer system is being built; it will change to the onboarding and studio flow.
+* **Input:** Dialogic's advance action (Enter, Space, X, left click, controller A) is registered in the Input Map; game actions will be added there too, so they can be remapped.
+
+### Data, saving, and logging
+
+All persistence goes through Godot's `user://` path, which maps to a per-user folder on desktop and to the browser's IndexedDB storage on web.
+
+| File | Format | Written by |
+|----|----|----|
+| `user://settings.json` | JSON | `SaveSystem`; loaded at startup so accessibility options apply before any menu appears |
+| `user://saves/<slot>.json` | JSON, with a `format_version` | `SaveSystem`, from `GameState.to_dict()` |
+| `user://logs/session_<timestamp>.jsonl` | JSON Lines, one event per line | `Telemetry`; the 20 most recent sessions are kept |
+
+Authored data (items, conditions, and later cases) lives in the repository as Godot Resources (`.tres`), with their classes defined in GDScript (`games/conservator/items/`). Dialogue lives in Dialogic timeline (`.dtl`) and character (`.dch`) files.
+
+### Content pipeline
+
+Asset tools and conventions are detailed in `docs/design/ASSET_PLAN.md`. In short:
+
+| Tool | Used for |
+|----|----|
+| [Material Maker](https://www.materialmaker.org/) | Tileable procedural textures and normal maps (dust, haze, ground, putty, cracks, weave) |
+| [Krita](https://krita.org/) | Hand-drawn shapes and sprites (loss shapes, tool sprites) and touch-ups |
+| [Laigter](https://azagaya.itch.io/laigter) | Normal maps from Krita shapes, for raking light |
+| Godot | Masks (seeded `NoiseTexture2D`, or library shapes placed by `ShapeMask`) and color shifts (shaders) |
+| Figma | UI prototypes |
+| Canva | Reference boards, cleanup of original photos, and crack-style assets adapted by hand from Canva Pro library elements (logged under the Canva Content License) |
+| `tools/fetch_met_asset.py` | Python 3 (standard library only) helper that downloads a public-domain image from The Met's Open Access API and adds its row to `ASSET_LOG.csv`. Development-time only; the game never makes network calls. |
+
+Working files (`.ptex`, `.kra`) stay in `material maker/` and `krita/` at the repo root, excluded from Git; only exported PNGs (and JPEG base images at 2048 px on the long edge) are committed. Every asset gets a row in `docs/assets/ASSET_LOG.csv` before it is committed.
+
+### Infrastructure
+
+* **Source control:** Git, hosted on GitHub. Line endings are normalized to LF (`.gitattributes`), files are UTF-8 (`.editorconfig`), and Godot's cache (`.godot/`), local build output (`build/`), and art working files are ignored.
+* **Builds:** Export presets are committed in `export_presets.cfg` (they hold no secrets, and CI will need them). The **Web** preset exports to `build/web/index.html` with thread support and GDExtension support turned off, so the build runs from any static host without special server headers (no `SharedArrayBuffer`, no cross-origin isolation). Desktop presets come later, in the hardening phase.
+* **Testing:** Manual for now. The web build is checked locally in Chrome, Firefox, and WebKit (via Playwright) after changes that affect rendering or Dialogic. Sandbox scenes in `games/conservator/sandbox/` act as regression checks, for example the Dialogic web test kept for future Dialogic upgrades.
+* **CI and hosting (planned):** A GitHub Actions workflow in `.github/workflows/` that exports the web build on every push and publishes it to a stable link for testers and SMEs, using the pinned Godot version. Desktop downloads will be offered as an offline fallback for the demo.
+* **No backend.** There are no servers, accounts, databases, or analytics services. Logs leave the player's device only if they export and share them by hand.
+
+### Development tools
+
+* **Godot editor** (4.7.2) for scenes, scripts, shaders, Resources, and exports. Dialogic adds its own timeline and character editors inside Godot.
+* **VS Code** as an external code editor.
+* **Claude Code** for coding assistance, guided by `CLAUDE.md`. AI assistance is used only for development; there is no AI in the game, its dialogue, or its art.
+
 ### Target platforms
-
-
-
-
-
-
-
-
-
 
 1. **Web (primary):** HTML5 export using Godot's single-threaded web option, so it runs on Chromebooks and standard browsers without special server configuration.
 2. **Desktop:** Windows, macOS, and Linux downloads.
@@ -226,6 +283,7 @@ All third-party assets must be openly licensed (public domain, CC0, CC BY, or si
 │           ├── conditions/   # Overlay textures, one folder per condition_id
 │           └── tools/        # Tool sprites
 ├── addons/                   # Third-party Godot plugins (e.g., Dialogic)
+├── tools/                    # Development-time scripts (e.g., fetch_met_asset.py); not part of the game
 ├── docs/
 │   ├── assets/ASSET_LOG.csv
 │   └── design/               # Design notes and decisions

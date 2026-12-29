@@ -1,6 +1,6 @@
 # Conditions, Treatments, and Assets Reference (Paintings)
 
-Working reference for mocking up condition overlays and treatment assets. Scope: paintings on canvas and panel. Works on paper and manuscripts get their own reference later.
+Working reference for mocking up condition overlays and treatment assets. Scope: paintings on canvas and panel. Works on paper and manuscripts are outside this game's scope.
 
 **Status: draft.** Compiled from the Met's technical notes for *Wheat Field with Cypresses*, SAAM treatment records (see `case_candidates.md`), and background reading (Wikipedia: *Paintings conservator*; *Conservation and restoration of paintings*). Every condition and treatment needs SME review before content lock.
 
@@ -28,9 +28,10 @@ Because treatment reaches strata top-down, **order matters naturally**: you cann
 **Painting-neutral overlays.** Every overlay comes from one shared texture library that can be applied to any painting in the game. Infinite mode requires this, and the campaign uses the same structure. Campaign fidelity is about the treatments, sequences, and methods, not the visuals: if a painting historically had surface grime, the case applies the surface grime overlay, even if it lands in a different place than it did on the real painting. A painting's in-game "before" state will not match its real before-treatment photos, and that is fine.
 
 **Placement.** A condition instance places a library texture on a painting with:
-- **Region preset:** overall, edges, corners, lower half, upper half, scattered patches, or a single spot
-- **Seed:** varies the mask so the same texture looks different on each painting (random in infinite mode, fixed per campaign case so it is the same every playthrough)
-- **Severity (0.0–1.0):** drives opacity, mask extent, or both
+
+* **Region preset:** overall, edges, corners, lower half, upper half, scattered patches, or a single spot
+* **Seed:** varies the mask so the same texture looks different on each painting (random in infinite mode, fixed per campaign case so it is the same every playthrough)
+* **Severity (0.0–1.0):** drives opacity, mask extent, or both
 
 **Generated, not photographed.** Examination views and treatment effects are produced by shaders that transform the base image's colors (e.g., darken and add a fluorescent veil for UV; shift toward yellow-brown for discolored varnish; desaturate for fading), combined with library textures.
 

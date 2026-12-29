@@ -17,6 +17,7 @@ All four candidates below are from the Smithsonian American Art Museum (SAAM), t
 ### 1. Hubert Vos, *Alice Barney in White Satin*, 1894 (opener, confirmed)
 
 * Record: https://americanart.si.edu/collections/search/artwork/?id=25783
+* Pilot case doc: `pilot_case_alice_barney.md`
 * Source: SAAM blog, "Spring Cleaning for Alice Pike Barney" (2011): https://americanart.si.edu/blog/eye-level/2011/12/835/spring-cleaning-alice-pike-barney
 * Conditions: surface dirt; yellowed natural resin varnish masking the dress's warm and cool pastel tones; small losses along the edge.
 * Treatment (in order): testing; surface dirt removed with a pH-balanced water-based solution; discolored varnish removed with a solvent gel; new non-yellowing synthetic varnish; small edge losses inpainted with a removable varnish-based conservation paint.
@@ -53,7 +54,7 @@ All four candidates below are from the Smithsonian American Art Museum (SAAM), t
 1. **Vos:** a clean, reversible chain; learn examination, testing, cleaning, and varnish.
 2. **Penniman:** order matters; consequences of sequencing.
 3. **Bricher:** structural damage; mentor models the above-rank treatment.
-4. **Van Gogh, *Wheat Field with Cypresses*:** a famous work in excellent condition; restraint and ethical judgment (see `pilot_case_wheat_field.md`).
+4. **Van Gogh, *Wheat Field with Cypresses*:** a famous work in excellent condition; restraint and ethical judgment.
 
 
 ## Open questions

@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repository. Read `README.md` first; it 
 
 ## Project in one paragraph
 
-**The Conservator's Apprentice** is the first game in the **Apprentice** series: cozy, workbench-style 2D simulations of niche professional practice, built in Godot. The player apprentices under a mentor conservator, examining, diagnosing, treating, and documenting damaged art and manuscripts. It is a prototype for a playable demo at ISLS 2027. Morgan is the sole developer and content author.
+**The Conservator's Apprentice** is the first game in the **Apprentice** series: cozy, workbench-style 2D simulations of niche professional practice, built in Godot. The player apprentices under a mentor conservator, examining, diagnosing, treating, and documenting damaged paintings. It is a prototype for a playable demo at ISLS 2027. Morgan is the sole developer and content author.
 
 ## Pinned versions (do not change without asking)
 

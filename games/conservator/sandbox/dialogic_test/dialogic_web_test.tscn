@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ft6ln3yj8pcd"]
 
-[ext_resource type="Script" path="res://games/conservator/sandbox/dialogic_test/dialogic_web_test.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://djyeukdu4l8u7" path="res://games/conservator/sandbox/dialogic_test/dialogic_web_test.gd" id="1_script"]
 
-[node name="DialogicWebTest" type="Control"]
+[node name="DialogicWebTest" type="Control" unique_id=701404146]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=783978595]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 40.0
@@ -19,12 +19,12 @@ offset_right = 640.0
 offset_bottom = 200.0
 theme_override_constants/separation = 16
 
-[node name="StartButton" type="Button" parent="VBox"]
+[node name="StartButton" type="Button" parent="VBox" unique_id=514076013]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Start"
 
-[node name="Status" type="Label" parent="VBox"]
+[node name="Status" type="Label" parent="VBox" unique_id=714368712]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Loading"
